@@ -75,4 +75,11 @@ public class UserController {
         return userService.logout(token);
     }
 
+	@PostMapping("/login")
+	public ResponseEntity<String> login(@RequestBody LoginRequest loginRequest, HttpServletRequest request)
+			throws InvalidTokenException {
+		String username = loginRequest.getUsername(); // potenziale NPE
+		String password = loginRequest.getPassword();
+		return userService.login(loginRequest, request);
+	}
 }
